@@ -1,53 +1,107 @@
 
-const noBtn = document.getElementById("noBtn");
-const yesBtn = document.getElementById("yesBtn");
+"use strict";
 
-const questionPage = document.getElementById("questionPage");
-const datePage = document.getElementById("datePage");
-const nextBtn = document.getElementById("nextBtn");
+// GOOGLE SHEETS
+const GOOGLE_SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbx7vz-kYaxFO4ndX0MxRc8KQ9LGtnLLMhPf0JlovE5LpZQI0vUPvSnQr-JRB4hr9LArzg/exec";
 
-noBtn.addEventListener("mouseenter", () => {
-    const maxX = window.innerWidth - noBtn.offsetWidth - 30;
-    const maxY = window.innerHeight - noBtn.offsetHeight - 30;
+let selectedFood = "";
+let selectedPlace = "";
+let noAttemptLogged = false;
+let letterWasOpened = false;
+let finalPageReached = false;
+
+// ELEMENTS
+const get = id => document.getElementById(id);
+
+const questionPage = get("questionPage");
+const datePage = get("datePage");
+const foodPage = get("foodPage");
+const placePage = get("placePage");
+const billPage = get("billPage");
+const extraPage = get("extraPage");
+
+const noBtn = get("noBtn");
+const yesBtn = get("yesBtn");
+const nextBtn = get("nextBtn");
+const foodNextBtn = get("foodNextBtn");
+const placeNextBtn = get("placeNextBtn");
+const payBtn = get("payBtn");
+
+// GOOGLE SHEETS LOG
+function sendLog(eventName) {
+    const data = {
+        answer: eventName,
+        date: get("dateInput").value || "",
+        food: selectedFood,
+        place: selectedPlace,
+        finalPage: finalPageReached ? "Тийм" : "Үгүй",
+        letterOpened: letterWasOpened ? "Тийм" : "Үгүй"
+    };
+
+    fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(data)
+    });
+}
+
+// NO BUTTON - RUN AWAY
+function moveNoButton() {
+    const maxX = Math.max(
+        0,
+        window.innerWidth - noBtn.offsetWidth - 20
+    );
+
+    const maxY = Math.max(
+        0,
+        window.innerHeight - noBtn.offsetHeight - 20
+    );
 
     noBtn.style.position = "fixed";
     noBtn.style.left = Math.random() * maxX + "px";
     noBtn.style.top = Math.random() * maxY + "px";
-});
 
-noBtn.addEventListener("touchstart", (e) => {
+    if (!noAttemptLogged) {
+        sendLog("NO дарах гэж оролдсон");
+        noAttemptLogged = true;
+    }
+}
+
+noBtn.addEventListener("mouseenter", moveNoButton);
+
+noBtn.addEventListener("touchstart", e => {
     e.preventDefault();
-
-    const maxX = window.innerWidth - noBtn.offsetWidth - 30;
-    const maxY = window.innerHeight - noBtn.offsetHeight - 30;
-
-    noBtn.style.position = "fixed";
-    noBtn.style.left = Math.random() * maxX + "px";
-    noBtn.style.top = Math.random() * maxY + "px";
+    moveNoButton();
 });
 
+// YES
 yesBtn.addEventListener("click", () => {
+    sendLog("YES дарсан");
+
     questionPage.classList.add("hidden");
     datePage.classList.remove("hidden");
 });
 
+// DATE
 nextBtn.addEventListener("click", () => {
-    const selectedDate = document.getElementById("dateInput").value;
+    const selectedDate = get("dateInput").value;
 
     if (!selectedDate) {
-        alert("Болзооны өдрөө сонгоорой 🥺");
+        alert("Болзооны өдрөө сонгоорой!");
         return;
     }
 
-    alert("Сонгосон өдөр: " + selectedDate + " 💗");
+    sendLog("Өдөр сонгосон");
+
+    datePage.classList.add("hidden");
+    foodPage.classList.remove("hidden");
 });
 
-const foodPage = document.getElementById("foodPage");
-const foodNextBtn = document.getElementById("foodNextBtn");
-const foodMessage = document.getElementById("foodMessage");
-
-let selectedFood = "";
-
+// FOOD
 document.querySelectorAll(".food").forEach(button => {
     button.addEventListener("click", () => {
         document.querySelectorAll(".food").forEach(item => {
@@ -56,46 +110,11 @@ document.querySelectorAll(".food").forEach(button => {
 
         button.classList.add("selected");
         selectedFood = button.dataset.food;
-        foodMessage.textContent = "Сонголт: " + selectedFood;
-    });
-});
 
-nextBtn.addEventListener("click", () => {
-    const selectedDate = document.getElementById("dateInput").value;
+        get("foodMessage").textContent =
+            "Сонголт: " + selectedFood;
 
-    if (!selectedDate) {
-        alert("Болзооны өдрөө сонгоорой!");
-        return;
-    }
-
-    datePage.classList.add("hidden");
-    foodPage.classList.remove("hidden");
-});
-
-foodNextBtn.addEventListener("click", () => {
-    if (!selectedFood) {
-        alert("Хоолоо сонгоорой!");
-        return;
-    }
-
-    alert("Болзооны хоол: " + selectedFood);
-});
-
-const placePage = document.getElementById("placePage");
-const placeNextBtn = document.getElementById("placeNextBtn");
-const placeMessage = document.getElementById("placeMessage");
-
-let selectedPlace = "";
-
-document.querySelectorAll(".place").forEach(button => {
-    button.addEventListener("click", () => {
-        document.querySelectorAll(".place").forEach(item => {
-            item.classList.remove("selected");
-        });
-
-        button.classList.add("selected");
-        selectedPlace = button.dataset.place;
-        placeMessage.textContent = "Сонгосон газар: " + selectedPlace;
+        sendLog("Хоол сонгосон");
     });
 });
 
@@ -109,98 +128,103 @@ foodNextBtn.addEventListener("click", () => {
     placePage.classList.remove("hidden");
 });
 
-placeNextBtn.addEventListener("click", () => {
-    if (!selectedPlace) {
-        alert("Болзооны газраа сонгоорой!");
-        return;
-    }
+// PLACE
+document.querySelectorAll(".place").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".place").forEach(item => {
+            item.classList.remove("selected");
+        });
 
-    alert("Газар: " + selectedPlace);
+        button.classList.add("selected");
+        selectedPlace = button.dataset.place;
+
+        get("placeMessage").textContent =
+            "Сонгосон газар: " + selectedPlace;
+
+        sendLog("Газар сонгосон");
+    });
 });
 
-const billPage = document.getElementById("billPage");
-const billFood = document.getElementById("billFood");
-const billPlace = document.getElementById("billPlace");
-const billDate = document.getElementById("billDate");
-const payBtn = document.getElementById("payBtn");
-const payMessage = document.getElementById("payMessage");
-
 placeNextBtn.addEventListener("click", () => {
     if (!selectedPlace) {
         alert("Болзооны газраа сонгоорой!");
         return;
     }
 
-    const selectedDate = document.getElementById("dateInput").value;
+    get("billFood").textContent = selectedFood;
+    get("billPlace").textContent = selectedPlace;
+    get("billDate").textContent = get("dateInput").value;
 
-    billFood.textContent = selectedFood;
-    billPlace.textContent = selectedPlace;
-    billDate.textContent = selectedDate;
+    sendLog("Нэхэмжлэл үзсэн");
 
     placePage.classList.add("hidden");
     billPage.classList.remove("hidden");
 });
 
+// $499 FINAL
 payBtn.addEventListener("click", () => {
-    payMessage.textContent =
+    if (finalPageReached) return;
+
+    finalPageReached = true;
+
+    sendLog("Төгсгөлийн хэсэгт хүрсэн");
+
+    get("payMessage").textContent =
         "ХАХАХА! Зүгээр ээ, чи ирэхэд л болно. Төлбөр 0₮!";
+
     payBtn.textContent = "ЗА ТЭГВЭЛ БОЛЗЪЁ!";
-});
 
-const extraPage = document.getElementById("extraPage");
-const countdown = document.getElementById("countdown");
-const openLetter = document.getElementById("openLetter");
-const letterContent = document.getElementById("letterContent");
-
-// Төлбөрийн товч дарсны дараа нэмэлт хэсэг нээнэ
-payBtn.addEventListener("click", () => {
     billPage.classList.add("hidden");
     extraPage.classList.remove("hidden");
 
     updateCountdown();
 });
 
-// Countdown
-
+// COUNTDOWN
 function updateCountdown() {
-    const selectedDate = document.getElementById("dateInput").value;
+    const selectedDate = get("dateInput").value;
 
     if (!selectedDate) {
-        countdown.textContent = "Өдөр сонгоогүй байна";
+        get("countdown").textContent = "Өдөр сонгоогүй байна";
         return;
     }
 
-    // Сонгосон огноог жил, сар, өдөр болгон салгана
     const [year, month, day] = selectedDate.split("-").map(Number);
 
     const target = Date.UTC(year, month - 1, day);
 
     const now = new Date();
+
     const today = Date.UTC(
         now.getFullYear(),
         now.getMonth(),
         now.getDate()
     );
 
-    const difference = target - today;
-    const days = Math.round(difference / 86400000);
+    const days = Math.round((target - today) / 86400000);
 
     if (days > 0) {
-        countdown.textContent = days + " өдөр үлдлээ";
+        get("countdown").textContent = days + " өдөр үлдлээ";
     } else if (days === 0) {
-        countdown.textContent = "Өнөөдөр болзоо!";
+        get("countdown").textContent = "Өнөөдөр болзоо!";
     } else {
-        countdown.textContent = "Болзоо өнгөрсөн байна";
+        get("countdown").textContent = "Болзоо өнгөрсөн байна";
     }
 }
 
+// SECRET LETTER
+get("openLetter").addEventListener("click", () => {
+    const letter = get("letterContent");
 
-// Нууц захиа нээх
-openLetter.addEventListener("click", () => {
-    letterContent.classList.toggle("hidden");
+    letter.classList.toggle("hidden");
 
-    openLetter.textContent =
-        letterContent.classList.contains("hidden")
-        ? "ЗАХИА НЭЭХ"
-        : "ЗАХИА ХААХ";
+    const isOpen = !letter.classList.contains("hidden");
+
+    get("openLetter").textContent =
+        isOpen ? "ЗАХИА ХААХ" : "ЗАХИА НЭЭХ";
+
+    if (isOpen && !letterWasOpened) {
+        letterWasOpened = true;
+        sendLog("Нууц захиа нээсэн");
+    }
 });
