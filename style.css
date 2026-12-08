@@ -1,0 +1,256 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe0ec, #f7c4df, #e8d5ff);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 450px;
+    padding: 45px 25px;
+    text-align: center;
+    background: rgba(255,255,255,0.85);
+    border-radius: 30px;
+    box-shadow: 0 15px 50px rgba(200, 100, 150, 0.2);
+}
+
+.heart {
+    font-size: 65px;
+    margin-bottom: 20px;
+    animation: beat 1s infinite;
+}
+
+h1 {
+    color: #d94f91;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.question {
+    color: #75445f;
+    font-size: 21px;
+    margin-bottom: 35px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    min-height: 50px;
+}
+
+button {
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#yesBtn {
+    background: #ed69a7;
+    color: white;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+    background: #d94f91;
+}
+
+#noBtn {
+    background: #eee;
+    color: #777;
+    position: relative;
+}
+
+.hint {
+    margin-top: 30px;
+    color: #b77b9c;
+    font-size: 13px;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+.hidden {
+    display: none;
+}
+
+#dateInput {
+    padding: 13px;
+    border: 2px solid #f2a4c9;
+    border-radius: 15px;
+    font-size: 16px;
+    color: #a04475;
+    background: white;
+    max-width: 100%;
+}
+
+#nextBtn {
+    background: #ed69a7;
+    color: white;
+}
+
+.food-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.food {
+    background: #fff0f6;
+    color: #c34f88;
+    border: 2px solid #f5b4d1;
+    padding: 18px 8px;
+    border-radius: 18px;
+}
+
+.food.selected {
+    background: #ed69a7;
+    color: white;
+    border-color: #ed69a7;
+}
+
+#foodNextBtn {
+    background: #ed69a7;
+    color: white;
+}
+
+#foodMessage {
+    color: #c34f88;
+    margin-bottom: 15px;
+}
+
+.place {
+    background: #fff0f6;
+    color: #c34f88;
+    border: 2px solid #f5b4d1;
+    padding: 18px 8px;
+    border-radius: 18px;
+}
+
+.place.selected {
+    background: #ed69a7;
+    color: white;
+    border-color: #ed69a7;
+}
+
+#placeNextBtn {
+    background: #ed69a7;
+    color: white;
+}
+
+#placeMessage {
+    color: #c34f88;
+    margin-bottom: 15px;
+}
+
+.bill {
+    background: white;
+    border: 2px dashed #ed69a7;
+    border-radius: 20px;
+    padding: 22px 18px;
+    margin: 20px 0;
+    text-align: left;
+    color: #75445f;
+}
+
+.bill h2 {
+    text-align: center;
+    color: #d94f91;
+    margin-bottom: 15px;
+}
+
+.bill-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 14px 0;
+    font-size: 14px;
+}
+
+.bill hr {
+    border: none;
+    border-top: 1px dashed #edb1ce;
+    margin: 18px 0;
+}
+
+.total-label {
+    text-align: center;
+    font-size: 12px;
+}
+
+.price {
+    text-align: center;
+    color: #e34d91;
+    font-size: 42px;
+    margin: 10px 0;
+}
+
+.joke {
+    text-align: center;
+    font-size: 12px;
+    color: #bd82a0;
+}
+
+#payBtn {
+    background: #ed69a7;
+    color: white;
+    width: 100%;
+}
+
+#payMessage {
+    color: #d94f91;
+    margin-top: 15px;
+}
+
+.countdown-box {
+    background: #fff0f6;
+    border: 2px solid #f5b4d1;
+    border-radius: 22px;
+    padding: 25px;
+    margin: 25px 0;
+    color: #c34f88;
+}
+
+.countdown-box h2 {
+    font-size: 35px;
+    margin-top: 12px;
+}
+
+.letter-box {
+    background: white;
+    border: 2px dashed #ed69a7;
+    padding: 22px;
+    border-radius: 22px;
+    color: #c34f88;
+}
+
+.letter-box button {
+    background: #ed69a7;
+    color: white;
+    margin: 18px 0;
+}
+
+#letterContent {
+    background: #fff0f6;
+    padding: 20px;
+    border-radius: 15px;
+    line-height: 1.8;
+    color: #75445f;
+}

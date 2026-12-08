@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нэг асуулт байна 💗</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+   
+<main class="container">
+
+    <section id="questionPage">
+        <div class="heart">♥</div>
+        <h1>Надад нэг асуулт байна...</h1>
+        <p class="question">Надтай болзоонд явах уу? 🥺</p>
+
+        <div class="buttons">
+            <button id="yesBtn">ТИЙМ 💕</button>
+            <button id="noBtn">ҮГҮЙ 🙈</button>
+        </div>
+
+        <p class="hint">Зөв хариултаа сонгоорой хэхэ 🤭</p>
+    </section>
+
+    <section id="datePage" class="hidden">
+        <div class="heart">♥</div>
+       <h1>Үнэхээр ТИЙМ гэж үү?!</h1>
+<p class="question">Тэгвэл хэзээ завтай вэ?</p>
+
+       <input type="date" id="dateInput" required>
+
+        <br><br>
+        <button id="nextBtn">ДАРААХ 💕</button>
+    </section>
+
+<section id="foodPage" class="hidden">
+    <div class="heart">♥</div>
+    <h1>Юу идмээр байна?</h1>
+    <p class="question">Өнөөдрийн болзооны хоолоо сонгоорой</p>
+
+    <div class="food-options">
+        <button class="food" data-food="Пицца">Пицца</button>
+        <button class="food" data-food="Суши">Суши</button>
+        <button class="food" data-food="Бургер">Бургер</button>
+        <button class="food" data-food="Кофе, амттан">Кофе, амттан</button>
+    </div>
+
+    <p id="foodMessage"></p>
+    <button id="foodNextBtn">ДАРААХ</button>
+</section>
+
+<section id="placePage" class="hidden">
+    <div class="heart">♥</div>
+    <h1>Хаашаа явах вэ?</h1>
+    <p class="question">Болзооны газраа сонгоорой</p>
+
+    <div class="food-options">
+        <button class="place" data-place="Кофе шоп">Кофе шоп</button>
+        <button class="place" data-place="Ресторан">Ресторан</button>
+        <button class="place" data-place="Кино театр">Кино театр</button>
+        <button class="place" data-place="Салхинд гарах">Салхинд гарах</button>
+    </div>
+
+    <p id="placeMessage"></p>
+    <button id="placeNextBtn">БАТАЛГААЖУУЛАХ</button>
+</section>
+
+
+<section id="billPage" class="hidden">
+    <div class="heart">♥</div>
+
+    <h1>Болзоо баталгаажлаа!</h1>
+    <p class="question">Гэхдээ нэг жижиг зүйл байна...</p>
+
+    <div class="bill">
+        <h2>DATE INVOICE</h2>
+        <p>Таны сонгосон болзоо</p>
+
+        <div class="bill-line">
+            <span>Хоол:</span>
+            <strong id="billFood"></strong>
+        </div>
+
+        <div class="bill-line">
+            <span>Газар:</span>
+            <strong id="billPlace"></strong>
+        </div>
+
+        <div class="bill-line">
+            <span>Өдөр:</span>
+            <strong id="billDate"></strong>
+        </div>
+
+        <hr>
+
+        <p class="total-label">НИЙТ ТӨЛБӨР</p>
+        <h1 class="price">$499.00</h1>
+        <p class="joke">Төлбөрийг үнсэлтээр өгч болно :)</p>
+    </div>
+
+    <button id="payBtn">ТӨЛБӨР ТӨЛӨХ</button>
+    <p id="payMessage"></p>
+</section>
+
+<section id="extraPage" class="hidden">
+
+    <div class="heart">♥</div>
+    <h1>Бидний болзоо ойртож байна!</h1>
+
+    <div class="countdown-box">
+        <p>Болзоонд хүртэл</p>
+        <h2 id="countdown">-- өдөр</h2>
+    </div>
+
+    <div class="letter-box">
+        <h2>Чамд нэг зүйл хэлэх гэсэн юм...</h2>
+
+        <button id="openLetter">ЗАХИА НЭЭХ</button>
+
+        <div id="letterContent" class="hidden">
+            <p>
+                Чамтай илүү их танилцаж,
+                хамтдаа гоё дурсамж бүтээхийг хүсэж байна.
+                Удахгүй уулзацгаая!
+            </p>
+            <p>Өдрийг сайхан өнгөрүүлээрэй.</p>
+        </div>
+    </div>
+
+</section>
+
+</main>
+
+
+        <p class="hint">Зөв хариултаа сонгоорой хэхэ 🤭</p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
